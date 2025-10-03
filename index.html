@@ -88,12 +88,14 @@
     <!-- CONTACT -->
     <section id="contact" class="contact">
         <h2 class="heading">Contact <span>Me</span></h2>
-        <form action="/send-email" method="POST" class="contact-form">
+        <form id="contact-form" class="contact-form">
             <input name="name" type="text" placeholder="Your Name" required>
             <input name="email" type="email" placeholder="Your Email" required>
             <textarea name="message" placeholder="Your Message" rows="6" required></textarea>
             <button type="submit" class="btn">Send Message</button>
         </form>
+        <div id="form-response"></div>
+        
     </section>
 
     <!-- HIRE ME -->
@@ -125,6 +127,29 @@
            
         </div>
     </section>
+    <script>
+        document.getElementById("contact-form").addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const name = this.name.value;
+            const email = this.email.value;
+            const message = this.message.value;
+
+            try {
+                const response = await fetch("/api/send-email", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name, email, message }),
+                });
+
+                const result = await response.json();
+                document.getElementById("form-response").innerText = result.message || "Message sent!";
+            } catch (err) {
+                console.error("Error:", err);
+                document.getElementById("form-response").innerText = "Something went wrong. Try again later.";
+            }
+        });
+    </script>
 
 </body>
 

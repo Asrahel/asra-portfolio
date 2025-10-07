@@ -3,7 +3,7 @@
   "builds": [
     { "src": "server.js", "use": "@vercel/node" },
     { "src": "index.html", "use": "@vercel/static" },
-    { "src": "style.css", "use": "@vercel/static" }
+    { "src": "style1.css", "use": "@vercel/static" }
   ],
   "routes": [
     { "src": "/send-email", "dest": "/server.js" },
